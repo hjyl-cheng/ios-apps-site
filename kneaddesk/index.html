@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KneadDesk: Massage SOAP Notes — Offline Body Chart &amp; Client Records</title>
+  <meta name="description" content="100% offline SOAP charting, interactive anatomical body charts, contraindication alerts, and clinical PDF export for solo massage therapists on iPhone.">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F0ECE3;
+      --ink: #1F2A28;
+      --ink-muted: #566663;
+      --accent: #2F6F68;
+      --accent-dark: #235550;
+      --accent-soft: #E5F0EE;
+      --terracotta: #C46348;
+      --border: #E2DDD2;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(31, 42, 40, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav {
+      background: rgba(247, 245, 240, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #377D75, #255953);
+      color: #F7F5F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink-muted); }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 44px 20px 68px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.5vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 24px;
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 660px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      text-decoration: none;
+    }
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #E8E2D6;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--accent-dark);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid #C8DFDC;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .notice strong { color: var(--accent-dark); }
+    footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true">KD</span>
+        <span>KneadDesk</span>
+      </a>
+      <div class="nav-links">
+        <a class="active" href="./">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./support.html">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">iPhone App &middot; iOS 16.0+</span>
+      <h1>KneadDesk: Massage SOAP Notes</h1>
+      <p class="lead">
+        Fast, calm, 100% offline SOAP charting and interactive anatomical body charts crafted specifically for solo massage, remedial, and sports therapists—without bloated clinic subscriptions or forced cloud accounts.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./support.html">Support &amp; Quick Guides</a>
+        <a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Core Features">
+      <div class="card">
+        <h2>SOAP Notes in Seconds</h2>
+        <p>Structured S/O/A/P charting with 0–10 pain scale, duration presets, modality tags, 5 built-in clinical templates, Copy from Previous Visit, and one-tap Finalize &amp; Lock.</p>
+      </div>
+      <div class="card">
+        <h2>Interactive Front &amp; Back Body Charts</h2>
+        <p>Tap and drag color-coded clinical markers (Pain, Tension, Trigger Point, Caution/Avoid, Treated) and toggle Previous Visit Overlay to compare progress across sessions.</p>
+      </div>
+      <div class="card">
+        <h2>Contraindication Safety Banners</h2>
+        <p>Keep allergies, medical contraindications, areas to avoid, and pressure preferences pinned at the top of both the Client Profile and SOAP Note Editor before every session.</p>
+      </div>
+      <div class="card">
+        <h2>Clinical PDFs &amp; Verified Backups</h2>
+        <p>Upgrade to KneadDesk Pro for unlimited clients and notes, formatted clinical SOAP PDFs with numbered body chart legends, and SHA-256 verified local <code>.kneaddesk.json</code> backups.</p>
+      </div>
+      <div class="card">
+        <h2>100% Offline &amp; Face ID Locked</h2>
+        <p>Every record stays locally on your iPhone with atomic on-device storage, optional Face ID / Touch ID / Passcode App Lock, zero analytics trackers, and zero cloud uploads.</p>
+      </div>
+      <div class="card">
+        <h2>Free to Start</h2>
+        <p>Try the full charting experience free with up to 3 active clients and 10 SOAP notes—including interactive body charts, safety alerts, templates, and visit comparison.</p>
+      </div>
+    </section>
+
+    <section class="notice" aria-label="Scope Notice">
+      <strong>Local Clinical Documentation Tool:</strong> KneadDesk is an offline session record-keeping application for massage and bodywork professionals. It does not provide medical advice or clinical diagnosis, and it is not a cloud-hosted HIPAA Business Associate Agreement (BAA) platform.
+    </section>
+
+    <footer>
+      <span>&copy; 2026 KneadDesk &middot; Contact: <a href="mailto:kuaixiang8888@gmail.com">kuaixiang8888@gmail.com</a></span>
+      <div class="footer-links">
+        <a href="../">All Apps</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./support.html">Support</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

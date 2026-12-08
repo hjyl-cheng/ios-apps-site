@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; FAQ — KneadDesk: Massage SOAP Notes</title>
+  <meta name="description" content="Support, quick-start guides, backup instructions, and subscription FAQ for KneadDesk: Massage SOAP Notes.">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F0ECE3;
+      --ink: #1F2A28;
+      --ink-muted: #566663;
+      --accent: #2F6F68;
+      --accent-dark: #235550;
+      --accent-soft: #E5F0EE;
+      --terracotta: #C46348;
+      --border: #E2DDD2;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(31, 42, 40, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav {
+      background: rgba(247, 245, 240, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #377D75, #255953);
+      color: #F7F5F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink-muted); }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 20px 68px;
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+      text-decoration: none;
+    }
+    .response-note {
+      margin: 12px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .section-title {
+      margin: 34px 0 14px;
+      font-size: 20px;
+      color: var(--accent-dark);
+    }
+    .guide-list {
+      display: grid;
+      gap: 14px;
+    }
+    .guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .guide h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+    .guide p, .guide ul {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .guide ul {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+    .guide li { margin-bottom: 4px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      .contact-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true">KD</span>
+        <span>KneadDesk</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a class="active" href="./support.html">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="contact-card">
+      <span class="eyebrow">KneadDesk Support</span>
+      <h1>Help &amp; Quick Guides</h1>
+      <p class="lead">
+        Need help with SOAP charting, body charts, backups, or KneadDesk Pro? Check the quick guides below or contact us directly by email.
+      </p>
+      <a class="btn" href="mailto:kuaixiang8888@gmail.com?subject=KneadDesk%20Support">Email kuaixiang8888@gmail.com</a>
+      <p class="response-note">We typically respond within 2 business days. Please include your iOS version and KneadDesk app version (found in Settings &rarr; About KneadDesk), and never send sensitive client details by email.</p>
+    </section>
+
+    <h2 class="section-title">Quick Guides</h2>
+    <div class="guide-list">
+      <article class="guide">
+        <h3>1. Creating Clients &amp; SOAP Notes</h3>
+        <p>
+          Open the <strong>Clients</strong> tab and tap <strong>+ Add First Client</strong> (or the <strong>+</strong> button) to record name, preferred pressure, allergies, areas to avoid, and contraindications. Open any client profile and tap <strong>New SOAP Note</strong> to chart Subjective, Objective, Assessment, and Plan sections with 0–10 pain level, modality tags, quick clinical phrase stamps, and built-in templates. Returning clients also support <strong>Copy Last Session</strong>.
+        </p>
+      </article>
+
+      <article class="guide">
+        <h3>2. Body Chart Markers &amp; Previous Visit Overlay</h3>
+        <p>
+          Inside any SOAP note, open the <strong>Body Chart</strong> tab to switch between Front and Back anatomical views. Tap anywhere on the body to place a color-coded marker (Pain, Tension, Trigger Point, Caution / Avoid, or Treated), drag any marker to adjust its position, or tap a marker to edit intensity and notes. On follow-up sessions, toggle <strong>Previous Visit Overlay</strong> to view dashed markers from the client's prior visit for quick progress comparison.
+        </p>
+      </article>
+
+      <article class="guide">
+        <h3>3. Exporting Clinical PDFs (KneadDesk Pro)</h3>
+        <p>
+          Open any saved or finalized SOAP note and tap the <strong>Export PDF</strong> action in the toolbar to generate a formatted clinical summary with safety alerts, S/O/A/P documentation, and numbered front/back anatomical body charts with a matching legend. Save directly to Files, AirDrop, or print via the native iOS Share Sheet.
+        </p>
+      </article>
+
+      <article class="guide">
+        <h3>4. Backing Up &amp; Restoring <code>.kneaddesk.json</code> Files (KneadDesk Pro)</h3>
+        <p>
+          Because KneadDesk stores everything 100% locally with no cloud server, we recommend periodic local backups:
+        </p>
+        <ul>
+          <li><strong>Export Backup:</strong> Go to <strong>Settings &rarr; Offline Backup &amp; Restore &rarr; Export Backup</strong> to save an integrity-checked <code>.kneaddesk.json</code> archive (verified with a SHA-256 checksum) to Files or an encrypted drive.</li>
+          <li><strong>Restore Backup:</strong> Go to <strong>Settings &rarr; Offline Backup &amp; Restore &rarr; Import Backup</strong>, select your <code>.kneaddesk.json</code> file, and choose <strong>Merge</strong> (add missing records) or <strong>Replace</strong> (restore snapshot). Corrupted or tampered files are automatically rejected before modifying your existing data.</li>
+        </ul>
+      </article>
+
+      <article class="guide">
+        <h3>5. Enabling Face ID / Passcode App Lock</h3>
+        <p>
+          Go to <strong>Settings &rarr; Privacy &amp; App Lock</strong> and turn on <strong>App Lock</strong>. When enabled, KneadDesk automatically locks when you leave the app and requires Face ID, Touch ID, or your iPhone Passcode to unlock. Authentication runs strictly on-device through Apple's <code>LocalAuthentication</code> framework.
+        </p>
+      </article>
+
+      <article class="guide">
+        <h3>6. Managing or Cancelling KneadDesk Pro Subscriptions</h3>
+        <p>
+          Subscriptions are billed and managed directly through Apple:
+        </p>
+        <ul>
+          <li>Open the iPhone <strong>Settings</strong> app &rarr; tap your <strong>Apple Account (name)</strong> &rarr; tap <strong>Subscriptions</strong> &rarr; select <strong>KneadDesk</strong> to change plans or cancel at least 24 hours before renewal.</li>
+          <li>If your Pro subscription ends, all existing clients and SOAP notes remain <strong>100% readable and searchable</strong> on your device.</li>
+        </ul>
+      </article>
+
+      <article class="guide">
+        <h3>7. Restoring Purchases</h3>
+        <p>
+          Reinstalled KneadDesk or switched to a new iPhone with the same Apple Account? Open KneadDesk, go to <strong>Settings &rarr; Subscription</strong> (or tap <strong>Restore Purchases</strong> at the bottom of the KneadDesk Pro screen) to restore your active entitlement through the App Store.
+        </p>
+      </article>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 KneadDesk: Massage SOAP Notes</span>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="../">All Apps</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
