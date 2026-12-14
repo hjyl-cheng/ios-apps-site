@@ -4,7 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KneadDesk: Massage SOAP Notes — Offline Body Chart &amp; Client Records</title>
-  <meta name="description" content="100% offline SOAP charting, interactive anatomical body charts, contraindication alerts, and clinical PDF export for solo massage therapists on iPhone.">
+  <meta name="description" content="Fast, 100% offline SOAP charting, interactive front &amp; back anatomical body charts, contraindication alerts, and clinical PDF export for solo massage therapists on iPhone.">
+  <meta name="apple-itunes-app" content="app-id=6844474035">
+  <link rel="canonical" href="https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KneadDesk">
+  <meta property="og:title" content="KneadDesk: Massage SOAP Notes — Offline iPhone Body Chart &amp; SOAP App">
+  <meta property="og:description" content="100% offline SOAP charting and interactive front &amp; back anatomical body charts built for solo massage, remedial, and sports therapists. Free for up to 3 clients &amp; 10 notes.">
+  <meta property="og:url" content="https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/">
+  <meta property="og:image" content="https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/og-kneaddesk.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KneadDesk iPhone Massage SOAP Notes editor and interactive anatomical body chart">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KneadDesk: Massage SOAP Notes — Offline iPhone Body Chart &amp; SOAP App">
+  <meta name="twitter:description" content="100% offline SOAP notes, interactive body charts, contraindication banners, and clinical PDFs for solo massage therapists—no cloud account, no trackers.">
+  <meta name="twitter:image" content="https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/og-kneaddesk.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KneadDesk: Massage SOAP Notes",
+    "operatingSystem": "iOS 16.0+",
+    "applicationCategory": "MedicalApplication",
+    "url": "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/",
+    "downloadUrl": "https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035",
+    "installUrl": "https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035",
+    "description": "100% offline, on-device SOAP charting and interactive front and back anatomical body charts crafted for solo massage, remedial, and sports therapists on iPhone.",
+    "image": "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/og-kneaddesk.png",
+    "screenshot": [
+      "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/screenshots/01-soap-notes-60s.webp",
+      "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/screenshots/02-body-chart-overlay.webp",
+      "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/screenshots/03-client-safety-trends.webp",
+      "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/screenshots/04-clinical-templates.webp",
+      "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/screenshots/05-clinical-pdf-export.webp",
+      "https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/screenshots/06-offline-face-id.webp"
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "KneadDesk Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free for up to 3 active clients and 10 SOAP notes with interactive body charts, 5 built-in templates, contraindication alerts, and Face ID app lock."
+      },
+      {
+        "@type": "Offer",
+        "name": "KneadDesk Pro Annual",
+        "price": "39.99",
+        "priceCurrency": "USD",
+        "description": "Annual subscription with 7-day free trial unlocking unlimited clients, unlimited SOAP notes, clinical PDF export, and SHA-256 verified local backups."
+      },
+      {
+        "@type": "Offer",
+        "name": "KneadDesk Pro Monthly",
+        "price": "6.99",
+        "priceCurrency": "USD",
+        "description": "Monthly subscription unlocking unlimited clients, unlimited SOAP notes, clinical PDF export, and SHA-256 verified local backups."
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #F7F5F0;
@@ -16,11 +83,14 @@
       --accent-dark: #235550;
       --accent-soft: #E5F0EE;
       --terracotta: #C46348;
+      --terracotta-soft: #FDF3EF;
       --border: #E2DDD2;
       --radius: 16px;
       --shadow: 0 4px 20px rgba(31, 42, 40, 0.05);
+      --shadow-lg: 0 14px 36px rgba(31, 42, 40, 0.12);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -28,24 +98,29 @@
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+
+    /* Navigation */
     nav {
-      background: rgba(247, 245, 240, 0.92);
+      background: rgba(247, 245, 240, 0.94);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      backdrop-filter: blur(8px);
+      z-index: 40;
+      backdrop-filter: blur(10px);
     }
     .nav-inner {
-      max-width: 880px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
     .brand {
       font-weight: 700;
@@ -54,7 +129,9 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
+    .brand:hover { text-decoration: none; }
     .brand-dot {
       width: 28px;
       height: 28px;
@@ -66,27 +143,68 @@
       justify-content: center;
       font-size: 12px;
       font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
     .nav-links {
       display: flex;
-      gap: 18px;
+      align-items: center;
+      gap: 16px;
       font-size: 14px;
       font-weight: 500;
+      flex-wrap: wrap;
     }
-    .nav-links a { color: var(--ink-muted); }
+    .nav-links a { color: var(--ink-muted); white-space: nowrap; }
     .nav-links a.active, .nav-links a:hover { color: var(--accent); text-decoration: none; }
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 44px 20px 68px;
+    .nav-links a.active { font-weight: 600; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
     }
+    .nav-cta:hover { background: var(--accent-dark); text-decoration: none; }
+
+    /* Layout Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 68px;
+    }
+
+    /* Hero */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 32px;
+      border-radius: 22px;
+      padding: 40px 36px;
       box-shadow: var(--shadow);
-      margin-bottom: 32px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -90px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(47, 111, 104, 0.08), rgba(47, 111, 104, 0));
+      pointer-events: none;
     }
     .eyebrow {
       display: inline-block;
@@ -94,41 +212,51 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-dark);
       background: var(--accent-soft);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 4.5vw, 38px);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.6vw, 44px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      max-width: 740px;
     }
     .lead {
-      margin: 0 0 24px;
-      font-size: 17px;
+      margin: 0 0 26px;
+      font-size: clamp(16px, 2.1vw, 18px);
       color: var(--ink-muted);
-      max-width: 660px;
+      max-width: 720px;
+      line-height: 1.6;
     }
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-size: 14px;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 15px;
       font-weight: 600;
+      line-height: 1.2;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
     }
+    .btn:active { transform: translateY(1px); }
     .btn-primary {
       background: var(--accent);
       color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(47, 111, 104, 0.22);
     }
     .btn-primary:hover {
       background: var(--accent-dark);
@@ -137,25 +265,211 @@
     .btn-secondary {
       background: var(--surface-soft);
       color: var(--ink);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
     .btn-secondary:hover {
       background: #E8E2D6;
       text-decoration: none;
     }
+    .trust-line {
+      margin: 16px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-dot { color: var(--accent); font-weight: 700; }
+
+    /* Section Headers */
+    .section-block {
+      margin-bottom: 48px;
+    }
+    .section-head {
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      max-width: 680px;
+    }
+
+    /* 6-Screenshot Gallery */
+    .gallery-hint {
+      display: none;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .shot-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: #C7D7D4;
+    }
+    .shot-trigger {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      cursor: zoom-in;
+      border-radius: 12px;
+      overflow: hidden;
+      display: block;
+      position: relative;
+    }
+    .shot-trigger:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .shot-trigger img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #EEF2F0;
+    }
+    .shot-caption {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      padding: 0 4px 2px;
+    }
+    .shot-caption strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* Native Lightbox Modal */
+    dialog.lightbox {
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-width: min(94vw, 560px);
+      max-height: 94vh;
+      width: 100%;
+      overflow: visible;
+    }
+    dialog.lightbox::backdrop {
+      background: rgba(20, 29, 27, 0.82);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lightbox-counter {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lb-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 10px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-btn:hover { background: #E6E0D4; }
+    .lb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lightbox-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #F4F6F5;
+      border-radius: 14px;
+      padding: 8px;
+      max-height: 72vh;
+      overflow: hidden;
+    }
+    .lightbox-stage img {
+      max-height: 70vh;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .lightbox-cap {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    /* Core Features Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
-      margin-bottom: 32px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
     }
-    .card h2 {
+    .card h3 {
       margin: 0 0 8px;
       font-size: 17px;
       color: var(--accent-dark);
@@ -165,6 +479,145 @@
       font-size: 14.5px;
       color: var(--ink-muted);
     }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    /* Pricing Comparison */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .price-card.pro {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFA 100%);
+      position: relative;
+    }
+    .price-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--terracotta);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .price-badge.free-badge {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .price-card h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .price-amount {
+      margin: 0 0 4px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--accent-dark);
+      line-height: 1.15;
+    }
+    .price-amount span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .price-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .price-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .price-list li {
+      font-size: 14.5px;
+      color: var(--ink);
+      padding-left: 24px;
+      position: relative;
+      line-height: 1.45;
+    }
+    .price-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .price-note {
+      margin: 18px 0 0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .price-note strong { color: var(--accent-dark); }
+
+    /* Cross-Link Banner to Free Template */
+    .template-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF8F3 100%);
+      border: 1px solid #D8CFC0;
+      border-left: 5px solid var(--terracotta);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .template-banner-copy {
+      max-width: 620px;
+    }
+    .template-banner-copy .eyebrow {
+      background: var(--terracotta-soft);
+      color: #9A3F29;
+      margin-bottom: 10px;
+    }
+    .template-banner-copy h2 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.6vw, 24px);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .template-banner-copy p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Compliance / Privacy Notice */
     .notice {
       background: var(--accent-soft);
       border: 1px solid #C8DFDC;
@@ -172,10 +625,45 @@
       padding: 20px 22px;
       font-size: 14.5px;
       color: var(--ink);
+      margin-bottom: 32px;
     }
     .notice strong { color: var(--accent-dark); }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      background: var(--accent-dark);
+      color: #F7F5F0;
+      border-radius: 20px;
+      padding: 34px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .bottom-cta h2 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.8vw, 26px);
+      color: #FFFFFF;
+    }
+    .bottom-cta p {
+      margin: 0;
+      font-size: 15px;
+      color: #D7E8E5;
+      max-width: 560px;
+    }
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .btn-light:hover {
+      background: #EEF4F3;
+      text-decoration: none;
+    }
+
     footer {
-      margin-top: 52px;
+      margin-top: 44px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
       color: var(--ink-muted);
@@ -186,6 +674,41 @@
       gap: 12px;
     }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .hero { padding: 28px 22px; }
+      .template-banner, .bottom-cta { padding: 24px 22px; }
+    }
+    @media (max-width: 680px) {
+      .nav-inner { padding: 10px 16px; gap: 10px; }
+      .nav-right { display: contents; }
+      .nav-cta { order: 2; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 14px;
+        font-size: 13.5px;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+      }
+      .gallery-hint { display: block; }
+      .gallery-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding-bottom: 10px;
+      }
+      .shot-card {
+        flex: 0 0 78%;
+        max-width: 295px;
+        scroll-snap-align: start;
+      }
+      .actions .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -195,66 +718,303 @@
         <span class="brand-dot" aria-hidden="true">KD</span>
         <span>KneadDesk</span>
       </a>
-      <div class="nav-links">
-        <a class="active" href="./">Overview</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./support.html">Support</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="active" href="./">Overview</a>
+          <a href="./free-massage-soap-note-template/">Free SOAP Template</a>
+          <a href="./support.html">Support</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </div>
+        <a class="nav-cta" href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">Download on iOS</a>
       </div>
     </div>
   </nav>
 
   <main class="container">
+    <!-- HERO -->
     <section class="hero">
-      <span class="eyebrow">iPhone App &middot; iOS 16.0+</span>
+      <span class="eyebrow">iPhone App &middot; iOS 16.0+ &middot; 100% Offline</span>
       <h1>KneadDesk: Massage SOAP Notes</h1>
       <p class="lead">
-        Fast, calm, 100% offline SOAP charting and interactive anatomical body charts crafted specifically for solo massage, remedial, and sports therapists—without bloated clinic subscriptions or forced cloud accounts.
+        Fast, calm, 100% offline SOAP charting and interactive anatomical body charts crafted for solo massage, remedial, and sports therapists—without $40/mo clinic software or forced cloud accounts.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="./support.html">Support &amp; Quick Guides</a>
-        <a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="19" viewBox="0 0 170 200" fill="currentColor" aria-hidden="true">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.93-9.28-10.72-19.99-14.38-32.14-3.66-12.16-5.49-23.59-5.49-34.28 0-12.92 3.22-23.62 9.66-32.09 6.44-8.48 14.55-12.83 24.33-13.06 4.78 0 10.17 1.37 16.17 4.09 6 2.72 9.86 4.1 11.58 4.1 1.34 0 5.64-1.61 12.89-4.82 7.25-3.22 13.36-4.57 18.33-4.05 13.58 1.1 23.78 6.45 30.6 16.05-12.14 7.36-18.14 17.68-17.99 30.94.14 10.33 3.86 18.92 11.15 25.77 5.18 4.94 11.22 7.82 18.12 8.65-1.46 4.28-3.11 8.39-4.96 12.31zM119.22 31.01c0 8.05-2.94 15.56-8.81 22.52-7.08 8.28-15.65 13.06-24.94 12.3-.15-.97-.23-2-.23-3.08 0-7.73 3.36-16 10.08-23.62 3.21-3.68 7.28-6.75 12.22-9.2 4.94-2.44 9.61-3.8 14.01-4.05.16 1.72.23 3.43.23 5.13z"/>
+          </svg>
+          <span>Download on the App Store</span>
+        </a>
+        <a class="btn btn-secondary" href="./free-massage-soap-note-template/">Get Free Printable SOAP Template</a>
+      </div>
+      <p class="trust-line">
+        <span>Free for up to 3 clients &amp; 10 SOAP notes</span>
+        <span class="trust-dot" aria-hidden="true">&middot;</span>
+        <span>No account required</span>
+        <span class="trust-dot" aria-hidden="true">&middot;</span>
+        <span>Zero trackers</span>
+      </p>
+    </section>
+
+    <!-- 6-SCREENSHOT GALLERY -->
+    <section class="section-block" id="screenshots" aria-labelledby="screenshots-heading">
+      <div class="section-head">
+        <h2 id="screenshots-heading">Inside KneadDesk on iPhone</h2>
+        <p>Designed to finish clean, clinical SOAP notes in about 60 seconds between appointments. Tap any screenshot to zoom.</p>
+      </div>
+      <p class="gallery-hint">Swipe horizontally to explore all 6 screens &middot; Tap to zoom</p>
+
+      <div class="gallery-grid" role="list">
+        <figure class="shot-card" role="listitem">
+          <button class="shot-trigger" type="button" data-shot-index="0" aria-label="Zoom screenshot 1: SOAP note editor with pain scale and safety alerts">
+            <img src="./assets/screenshots/01-soap-notes-60s.webp" width="660" height="1434" loading="eager" alt="KneadDesk iPhone SOAP note editor with 0–10 pain scale, safety alerts, and quick clinical phrase stamps">
+          </button>
+          <figcaption class="shot-caption">
+            <strong>60-Second SOAP Charting</strong>
+            0–10 pain scale, safety alerts, modality tags, and clinical phrase stamps.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" role="listitem">
+          <button class="shot-trigger" type="button" data-shot-index="1" aria-label="Zoom screenshot 2: Interactive front and back anatomical body chart">
+            <img src="./assets/screenshots/02-body-chart-overlay.webp" width="660" height="1434" loading="eager" alt="Interactive front and back anatomical massage body chart with color-coded trigger point markers and previous visit overlay">
+          </button>
+          <figcaption class="shot-caption">
+            <strong>Interactive Body Chart &amp; Overlay</strong>
+            Color-coded markers plus dashed Previous Visit Overlay to compare sessions.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" role="listitem">
+          <button class="shot-trigger" type="button" data-shot-index="2" aria-label="Zoom screenshot 3: Client profile with contraindication safety banner">
+            <img src="./assets/screenshots/03-client-safety-trends.webp" width="660" height="1434" loading="eager" alt="Massage client profile screen showing contraindication safety banner, allergies, pressure preference, and visit history">
+          </button>
+          <figcaption class="shot-caption">
+            <strong>Client Safety &amp; Progress Trends</strong>
+            Pinned contraindications, allergies, pressure preference, and pain history.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" role="listitem">
+          <button class="shot-trigger" type="button" data-shot-index="3" aria-label="Zoom screenshot 4: Built-in clinical massage SOAP templates">
+            <img src="./assets/screenshots/04-clinical-templates.webp" width="660" height="1434" loading="lazy" alt="5 built-in English clinical massage SOAP note templates including Neck &amp; Shoulder Relief and Sports Recovery">
+          </button>
+          <figcaption class="shot-caption">
+            <strong>5 Built-In Clinical Templates</strong>
+            Start fast with Neck &amp; Shoulder Relief, Lower Back, Sports Recovery, and more.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" role="listitem">
+          <button class="shot-trigger" type="button" data-shot-index="4" aria-label="Zoom screenshot 5: Exported US Letter clinical massage SOAP note PDF">
+            <img src="./assets/screenshots/05-clinical-pdf-export.webp" width="660" height="1434" loading="lazy" alt="Exported US Letter clinical massage SOAP note PDF with safety alerts and numbered front and back body charts">
+          </button>
+          <figcaption class="shot-caption">
+            <strong>Clean Clinical PDF Export (Pro)</strong>
+            US Letter SOAP summary with safety banner and numbered body chart legend.
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card" role="listitem">
+          <button class="shot-trigger" type="button" data-shot-index="5" aria-label="Zoom screenshot 6: Offline on-device storage and Face ID app lock">
+            <img src="./assets/screenshots/06-offline-face-id.webp" width="660" height="1434" loading="lazy" alt="KneadDesk settings showing 100% offline on-device storage, Face ID app lock, and local backup options">
+          </button>
+          <figcaption class="shot-caption">
+            <strong>100% Offline &amp; Face ID Lock</strong>
+            On-device storage, zero trackers, Face ID lock, and SHA-256 local backups.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="grid" aria-label="Core Features">
-      <div class="card">
-        <h2>SOAP Notes in Seconds</h2>
-        <p>Structured S/O/A/P charting with 0–10 pain scale, duration presets, modality tags, 5 built-in clinical templates, Copy from Previous Visit, and one-tap Finalize &amp; Lock.</p>
+    <!-- CORE FEATURES -->
+    <section class="section-block" aria-labelledby="features-heading">
+      <div class="section-head">
+        <h2 id="features-heading">Built Around How Solo Therapists Actually Chart</h2>
+        <p>Every screen focuses on clinical clarity, speed between clients, and local-only privacy.</p>
       </div>
-      <div class="card">
-        <h2>Interactive Front &amp; Back Body Charts</h2>
-        <p>Tap and drag color-coded clinical markers (Pain, Tension, Trigger Point, Caution/Avoid, Treated) and toggle Previous Visit Overlay to compare progress across sessions.</p>
-      </div>
-      <div class="card">
-        <h2>Contraindication Safety Banners</h2>
-        <p>Keep allergies, medical contraindications, areas to avoid, and pressure preferences pinned at the top of both the Client Profile and SOAP Note Editor before every session.</p>
-      </div>
-      <div class="card">
-        <h2>Clinical PDFs &amp; Verified Backups</h2>
-        <p>Upgrade to KneadDesk Pro for unlimited clients and notes, formatted clinical SOAP PDFs with numbered body chart legends, and SHA-256 verified local <code>.kneaddesk.json</code> backups.</p>
-      </div>
-      <div class="card">
-        <h2>100% Offline &amp; Face ID Locked</h2>
-        <p>Every record stays locally on your iPhone with atomic on-device storage, optional Face ID / Touch ID / Passcode App Lock, zero analytics trackers, and zero cloud uploads.</p>
-      </div>
-      <div class="card">
-        <h2>Free to Start</h2>
-        <p>Try the full charting experience free with up to 3 active clients and 10 SOAP notes—including interactive body charts, safety alerts, templates, and visit comparison.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>SOAP Notes in Seconds</h3>
+          <p>Structured S/O/A/P charting with 0–10 pain scale, duration presets, modality tags, 5 built-in clinical templates, Copy Previous Visit, and one-tap Finalize &amp; Lock.</p>
+        </div>
+        <div class="card">
+          <h3>Interactive Front &amp; Back Body Charts</h3>
+          <p>Tap and drag color-coded clinical markers (Pain, Tension, Trigger Point, Caution/Avoid, Treated) and toggle Previous Visit Overlay to compare progress across sessions.</p>
+        </div>
+        <div class="card">
+          <h3>Contraindication Safety Banners</h3>
+          <p>Keep allergies, medical contraindications, areas to avoid, and pressure preferences pinned at the top of both the Client Profile and SOAP Note Editor before every session.</p>
+        </div>
+        <div class="card">
+          <h3>Clinical PDFs &amp; Verified Backups</h3>
+          <p>Upgrade to KneadDesk Pro for unlimited clients and notes, formatted US Letter clinical SOAP PDFs with numbered body chart legends, and SHA-256 verified local <code>.kneaddesk.json</code> backups.</p>
+        </div>
+        <div class="card">
+          <h3>100% On-Device &amp; Offline-First</h3>
+          <p>100% On-Device &amp; Offline-First &middot; No Cloud Account &middot; No Trackers &middot; Face ID / Passcode Lock. Your client records stay strictly on your iPhone with atomic local storage.</p>
+        </div>
+        <div class="card">
+          <h3>No Bloat, No Monthly Clinic Suite</h3>
+          <p>Skip $40+/month clinic platforms filled with features solo practitioners never use. Open KneadDesk in the treatment room, chart offline, and move on to your next client.</p>
+        </div>
       </div>
     </section>
 
-    <section class="notice" aria-label="Scope Notice">
-      <strong>Local Clinical Documentation Tool:</strong> KneadDesk is an offline session record-keeping application for massage and bodywork professionals. It does not provide medical advice or clinical diagnosis, and it is not a cloud-hosted HIPAA Business Associate Agreement (BAA) platform.
+    <!-- TRANSPARENT PRICING -->
+    <section class="section-block" id="pricing" aria-labelledby="pricing-heading">
+      <div class="section-head">
+        <h2 id="pricing-heading">Simple, Transparent Pricing</h2>
+        <p>Test the full charting workflow free on your iPhone—no account or credit card required.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div>
+            <span class="price-badge free-badge">Free Forever Tier</span>
+            <h3>Free</h3>
+            <p class="price-amount">$0 <span>/ no card required</span></p>
+            <p class="price-sub">Full charting experience to test in real sessions.</p>
+            <ul class="price-list">
+              <li>Up to 3 active clients &amp; 10 SOAP notes</li>
+              <li>Full S/O/A/P charting, 5 built-in templates &amp; Copy Previous Visit</li>
+              <li>Interactive front &amp; back body charts + Previous Visit Overlay</li>
+              <li>Contraindication alerts &amp; Face ID / Passcode App Lock</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">Start Free on iPhone</a>
+        </article>
+
+        <article class="price-card pro">
+          <div>
+            <span class="price-badge">Most Popular &middot; Less than 1 session/year</span>
+            <h3>KneadDesk Pro</h3>
+            <p class="price-amount">$39.99 <span>/ year (7-day free trial)</span></p>
+            <p class="price-sub">Or $6.99/month &middot; Billed securely via Apple App Store</p>
+            <ul class="price-list">
+              <li>Unlimited clients &amp; unlimited SOAP notes</li>
+              <li>Clean clinical PDF export with numbered body chart legends</li>
+              <li>SHA-256 integrity-checked offline <code>.kneaddesk.json</code> backup &amp; restore</li>
+              <li>Local pricing auto-adjusted in US, UK, Australia, and Canada</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">Try 7 Days Free on App Store</a>
+        </article>
+      </div>
+
+      <p class="price-note">
+        <strong>Your records stay yours:</strong> if a Pro subscription ends, all existing clients and SOAP notes remain 100% readable and searchable on your iPhone—you are never locked out of your clinical history.
+      </p>
+    </section>
+
+    <!-- FREE PRINTABLE TEMPLATE CROSS-LINK -->
+    <section class="section-block" aria-labelledby="template-cta-heading">
+      <div class="template-banner">
+        <div class="template-banner-copy">
+          <span class="eyebrow">Free Printable Clinical Resource</span>
+          <h2 id="template-cta-heading">Still charting on paper? Grab our Free Printable Massage SOAP Note PDF</h2>
+          <p>Clean US Letter layout with front &amp; back body charts, contraindication box, and 0–10 pain scale—free with zero email sign-up.</p>
+        </div>
+        <a class="btn btn-primary" href="./free-massage-soap-note-template/">Download Free Template &rarr;</a>
+      </div>
+    </section>
+
+    <!-- LOCAL DOCUMENTATION SCOPE NOTICE -->
+    <section class="notice" aria-label="Scope and Privacy Notice">
+      <strong>100% On-Device &amp; Offline-First:</strong> KneadDesk is a local clinical session documentation app for solo massage and bodywork professionals. It uses on-device storage with no cloud account, no trackers, and optional Face ID / Passcode Lock. KneadDesk does not provide medical advice or clinical diagnosis, and it is not a cloud-hosted Electronic Health Record (EHR) or HIPAA Business Associate Agreement (BAA) platform.
+    </section>
+
+    <!-- BOTTOM CONVERSION STRIP -->
+    <section class="bottom-cta" aria-label="Download KneadDesk">
+      <div>
+        <h2>Finish your SOAP notes before your next client walks in.</h2>
+        <p>Start free on iPhone with up to 3 clients and 10 SOAP notes—no login, no cloud setup, 100% offline.</p>
+      </div>
+      <a class="btn btn-light" href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
     </section>
 
     <footer>
       <span>&copy; 2026 KneadDesk &middot; Contact: <a href="mailto:kuaixiang8888@gmail.com">kuaixiang8888@gmail.com</a></span>
       <div class="footer-links">
         <a href="../">All Apps</a>
-        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./free-massage-soap-note-template/">Free SOAP Template</a>
         <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">App Store</a>
       </div>
     </footer>
   </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <dialog class="lightbox" id="shot-lightbox" aria-label="App screenshot preview">
+    <div class="lightbox-panel">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lb-counter">1 / 6</span>
+        <div class="lightbox-controls">
+          <button class="lb-btn" type="button" id="lb-prev" aria-label="Previous screenshot">&larr;</button>
+          <button class="lb-btn" type="button" id="lb-next" aria-label="Next screenshot">&rarr;</button>
+          <button class="lb-btn" type="button" id="lb-close" aria-label="Close screenshot preview">&times;</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lb-img" src="" width="660" height="1434" alt="">
+      </div>
+      <p class="lightbox-cap" id="lb-cap"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('shot-lightbox');
+      const triggers = Array.from(document.querySelectorAll('.shot-trigger'));
+      if (!dialog || !triggers.length) return;
+
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbCounter = document.getElementById('lb-counter');
+      const btnPrev = document.getElementById('lb-prev');
+      const btnNext = document.getElementById('lb-next');
+      const btnClose = document.getElementById('lb-close');
+
+      const shots = triggers.map(function (btn) {
+        const img = btn.querySelector('img');
+        return { src: img.getAttribute('src'), alt: img.getAttribute('alt') };
+      });
+
+      let current = 0;
+
+      function render(index) {
+        current = (index + shots.length) % shots.length;
+        lbImg.src = shots[current].src;
+        lbImg.alt = shots[current].alt;
+        lbCap.textContent = shots[current].alt;
+        lbCounter.textContent = (current + 1) + ' / ' + shots.length;
+      }
+
+      triggers.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          render(idx);
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute('open', 'open');
+          }
+        });
+      });
+
+      btnPrev.addEventListener('click', function () { render(current - 1); });
+      btnNext.addEventListener('click', function () { render(current + 1); });
+      btnClose.addEventListener('click', function () { dialog.close(); });
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); render(current - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); render(current + 1); }
+      });
+    })();
+  </script>
 </body>
 </html>

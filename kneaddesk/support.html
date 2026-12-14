@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Support &amp; FAQ — KneadDesk: Massage SOAP Notes</title>
   <meta name="description" content="Support, quick-start guides, backup instructions, and subscription FAQ for KneadDesk: Massage SOAP Notes.">
+  <meta name="apple-itunes-app" content="app-id=6844474035">
+  <link rel="canonical" href="https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/support.html">
   <style>
     :root {
       --bg: #F7F5F0;
@@ -39,13 +41,14 @@
       backdrop-filter: blur(8px);
     }
     .nav-inner {
-      max-width: 840px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
     .brand {
       font-weight: 700;
@@ -54,7 +57,9 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
+    .brand:hover { text-decoration: none; }
     .brand-dot {
       width: 28px;
       height: 28px;
@@ -67,14 +72,37 @@
       font-size: 12px;
       font-weight: 700;
     }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
     .nav-links {
       display: flex;
-      gap: 18px;
+      align-items: center;
+      gap: 16px;
       font-size: 14px;
       font-weight: 500;
+      flex-wrap: wrap;
     }
-    .nav-links a { color: var(--ink-muted); }
+    .nav-links a { color: var(--ink-muted); white-space: nowrap; }
     .nav-links a.active, .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .nav-links a.active { font-weight: 600; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--accent-dark); text-decoration: none; }
     .container {
       max-width: 840px;
       margin: 0 auto;
@@ -181,7 +209,18 @@
       gap: 12px;
     }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
+      .nav-inner { padding: 10px 16px; gap: 10px; }
+      .nav-right { display: contents; }
+      .nav-cta { order: 2; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 14px;
+        font-size: 13.5px;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+      }
       .contact-card { padding: 24px 20px; }
     }
   </style>
@@ -193,10 +232,14 @@
         <span class="brand-dot" aria-hidden="true">KD</span>
         <span>KneadDesk</span>
       </a>
-      <div class="nav-links">
-        <a href="./">Overview</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a class="active" href="./support.html">Support</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="./">Overview</a>
+          <a href="./free-massage-soap-note-template/">Free SOAP Template</a>
+          <a class="active" href="./support.html">Support</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </div>
+        <a class="nav-cta" href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">Download on iOS</a>
       </div>
     </div>
   </nav>
@@ -276,6 +319,7 @@
       <span>&copy; 2026 KneadDesk: Massage SOAP Notes</span>
       <div class="footer-links">
         <a href="./">Overview</a>
+        <a href="./free-massage-soap-note-template/">Free SOAP Template</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="../">All Apps</a>
       </div>

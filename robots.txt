@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hjyl-cheng.github.io/ios-apps-site/sitemap.xml
