@@ -617,6 +617,39 @@
       color: var(--ink-muted);
     }
 
+    /* Guides & Comparisons */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .guide-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .guide-card strong {
+      font-size: 16px;
+      color: var(--accent-dark);
+      line-height: 1.3;
+    }
+    .guide-card span {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
     /* Compliance / Privacy Notice */
     .notice {
       background: var(--accent-soft);
@@ -677,7 +710,7 @@
 
     /* Responsive */
     @media (max-width: 780px) {
-      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-grid, .guides-grid { grid-template-columns: 1fr; }
       .hero { padding: 28px 22px; }
       .template-banner, .bottom-cta { padding: 24px 22px; }
     }
@@ -919,6 +952,24 @@
       </div>
     </section>
 
+    <!-- GUIDES & COMPARISONS -->
+    <section class="section-block" aria-labelledby="guides-heading">
+      <div class="section-head">
+        <h2 id="guides-heading">Guides &amp; Comparisons</h2>
+        <p>Honest breakdowns for solo massage therapists choosing a lightweight, offline charting workflow.</p>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-card" href="./massagebook-alternative-solo-therapist/">
+          <strong>MassageBook Alternative for Solo Therapists &rarr;</strong>
+          <span>Side-by-side comparison of full clinic EMR platforms vs. fast, offline iPhone SOAP charting at $39.99/year.</span>
+        </a>
+        <a class="guide-card" href="./offline-massage-soap-notes-app/">
+          <strong>Offline Massage SOAP Notes App &rarr;</strong>
+          <span>Built for house calls and basement treatment rooms—Airplane Mode ready with Face ID lock and SHA-256 local backups.</span>
+        </a>
+      </div>
+    </section>
+
     <!-- LOCAL DOCUMENTATION SCOPE NOTICE -->
     <section class="notice" aria-label="Scope and Privacy Notice">
       <strong>100% On-Device &amp; Offline-First:</strong> KneadDesk is a local clinical session documentation app for solo massage and bodywork professionals. It uses on-device storage with no cloud account, no trackers, and optional Face ID / Passcode Lock. KneadDesk does not provide medical advice or clinical diagnosis, and it is not a cloud-hosted Electronic Health Record (EHR) or HIPAA Business Associate Agreement (BAA) platform.
@@ -938,6 +989,8 @@
       <div class="footer-links">
         <a href="../">All Apps</a>
         <a href="./free-massage-soap-note-template/">Free SOAP Template</a>
+        <a href="./massagebook-alternative-solo-therapist/">MassageBook Alternative</a>
+        <a href="./offline-massage-soap-notes-app/">Offline SOAP Notes App</a>
         <a href="./support.html">Support</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035" target="_blank" rel="noopener noreferrer">App Store</a>

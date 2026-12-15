@@ -789,6 +789,39 @@
       color: var(--ink-muted);
     }
 
+    /* Guides & Comparisons */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .guide-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .guide-card strong {
+      font-size: 15.5px;
+      color: var(--accent-dark);
+      line-height: 1.3;
+    }
+    .guide-card span {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
     footer {
       margin-top: 44px;
       padding-top: 20px;
@@ -810,7 +843,7 @@
         grid-template-columns: 1fr;
       }
       .soap-row { grid-template-columns: 1fr; gap: 2px; }
-      .app-bridge { grid-template-columns: 1fr; }
+      .app-bridge, .guides-grid { grid-template-columns: 1fr; }
       .app-bridge-thumb { max-width: 200px; margin: 0 auto; }
     }
     @media (max-width: 680px) {
@@ -1456,10 +1489,30 @@
       </div>
     </section>
 
+    <!-- RELATED GUIDES & COMPARISONS -->
+    <section class="section-block no-print" aria-labelledby="guides-heading">
+      <div class="section-head">
+        <h2 id="guides-heading">Related Guides &amp; Comparisons</h2>
+        <p>Evaluating digital SOAP charting for your solo or mobile massage practice?</p>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-card" href="../massagebook-alternative-solo-therapist/">
+          <strong>MassageBook Alternative for Solo Therapists &rarr;</strong>
+          <span>Compare full clinic EMR platforms vs. fast, offline iPhone SOAP notes without $30–$60/mo subscriptions.</span>
+        </a>
+        <a class="guide-card" href="../offline-massage-soap-notes-app/">
+          <strong>Offline Massage SOAP Notes App &rarr;</strong>
+          <span>Chart 100% offline in house calls and basement rooms with Face ID lock and SHA-256 verified backups.</span>
+        </a>
+      </div>
+    </section>
+
     <footer class="site-footer no-print">
       <span>&copy; 2026 KneadDesk: Massage SOAP Notes &middot; Contact: <a href="mailto:kuaixiang8888@gmail.com">kuaixiang8888@gmail.com</a></span>
       <div class="footer-links">
         <a href="../">Overview</a>
+        <a href="../massagebook-alternative-solo-therapist/">MassageBook Alternative</a>
+        <a href="../offline-massage-soap-notes-app/">Offline SOAP Notes App</a>
         <a href="../support.html">Support</a>
         <a href="../privacy.html">Privacy Policy</a>
         <a href="../../">All Apps</a>
