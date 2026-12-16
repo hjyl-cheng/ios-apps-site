@@ -28,7 +28,7 @@ Solo massage therapists (LMTs), remedial massage therapists, sports massage prac
 
 - **No Cloud Sync:** KneadDesk does not sync data across multiple devices or store client records on remote servers.
 - **No Android / Web / Desktop Version:** Native iPhone app requiring iOS 16.0 or later.
-- **No Online Booking or Scheduling Marketplace:** Does not provide client self-booking portals or automated SMS reminders.
+- **No Online Booking or Digital Intake Portals:** Does not provide client self-booking portals, in-app client e-signatures, online intake form links, or automated SMS reminders.
 - **No Payments or Insurance Billing:** Does not include credit card POS processing, invoicing, or insurance claims billing.
 - **No Multi-Staff Clinic Management:** Built for solo practitioners; no staff scheduling or payroll.
 - **No HIPAA Certification or BAA Claim:** KneadDesk is a local on-device session documentation tool and is not a cloud-hosted Electronic Health Record (EHR) or HIPAA Business Associate Agreement (BAA) platform.
@@ -43,7 +43,9 @@ Solo massage therapists (LMTs), remedial massage therapists, sports massage prac
 
 - [Product Overview](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/): Features, 6 iPhone screenshots, and Free vs. Pro comparison.
 - [Free Printable Massage SOAP Note PDF Template](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/free-massage-soap-note-template/): Zero-signup printable US Letter SOAP template with front & back body charts, 0–10 pain scale, contraindication box, and 3 real LMT examples.
-- [Direct Printable US Letter PDF](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/kneaddesk-free-massage-soap-note-template.pdf): Direct PDF file for immediate printing.
+- [Direct Printable US Letter SOAP PDF](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/kneaddesk-free-massage-soap-note-template.pdf): Direct SOAP PDF file for immediate printing.
+- [Free Printable Massage Client Intake Form (PDF)](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/massage-client-intake-form-pdf/): Zero-signup 1-page US Letter client intake & health history form PDF covering allergies, contraindications, pressure preference, body focus/avoid map, and client acknowledgment.
+- [Direct Printable US Letter Client Intake Form PDF](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/kneaddesk-free-massage-client-intake-form.pdf): Direct 1-page US Letter client intake PDF for first-visit clipboards.
 - [How to Write Massage SOAP Notes (Guide & Examples)](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/how-to-write-massage-soap-notes/): Complete S/O/A/P writing framework, Scope of Practice compliant phrasing table, 25+ clinical abbreviations reference, 6 modality-specific examples, and contraindication safety checklist.
 - [MassageBook Alternative for Solo Therapists](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/massagebook-alternative-solo-therapist/): Side-by-side comparison of full clinic EMR suites vs. lightweight offline solo charting.
 - [Offline Massage SOAP Notes App](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/offline-massage-soap-notes-app/): Real-world offline charting scenarios, local storage architecture, Face ID lock, and SHA-256 backup workflow.
@@ -52,4 +54,4 @@ Solo massage therapists (LMTs), remedial massage therapists, sports massage prac
 
 ## Optional Open Resources
 
-- [Public Domain Massage SOAP Note Templates (GitHub, CC0)](https://github.com/hjyl-cheng/massage-soap-note-templates): Free copy-paste Markdown SOAP templates for 6 modalities, printable US Letter PDF, and clinical abbreviations cheat sheet.
+- [Public Domain Massage SOAP Note Templates (GitHub, CC0)](https://github.com/hjyl-cheng/massage-soap-note-templates): Free copy-paste Markdown SOAP & client intake templates, printable US Letter SOAP & Client Intake PDFs, and clinical abbreviations cheat sheet.
