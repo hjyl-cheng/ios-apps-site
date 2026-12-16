@@ -1,0 +1,51 @@
+# KneadDesk & Independent iOS Apps
+
+> Official documentation, free clinical resources, privacy policies, and user support for independent privacy-first iOS apps by hjyl-cheng. Primary product: KneadDesk: Massage SOAP Notes — a 100% offline iPhone SOAP charting and anatomical body chart app for solo massage, remedial, and sports therapists.
+
+## Primary Product: KneadDesk: Massage SOAP Notes (v1.0.0)
+
+- **Platform:** iPhone (iOS 16.0+)
+- **App Store ID:** `6844474035`
+- **Official App Store URL:** https://apps.apple.com/us/app/kneaddesk-massage-soap-notes/id6844474035
+- **Official Website:** https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/
+- **Support Email:** kuaixiang8888@gmail.com
+- **App Store Privacy Label:** Data Not Collected (zero third-party analytics, crash-tracking, or advertising SDKs)
+
+### Who It Is Built For
+Solo massage therapists (LMTs), remedial massage therapists, sports massage practitioners, and mobile bodyworkers in the US, UK, Australia, and Canada who want fast offline SOAP charting without $20–$60/month clinic EMR suites.
+
+### Implemented Core Capabilities (v1.0.0)
+- **Structured S/O/A/P Charting:** 0–10 VAS pain scale, session duration presets (30–120 min), modality tags, 5 built-in clinical templates, custom templates, quick clinical phrase stamps, Copy from Previous Visit, and Draft / Finalized note locking.
+- **Interactive Anatomical Body Charts:** Front (Anterior) and Back (Posterior) silhouettes with 5 color-coded marker categories (Pain, Tension, Trigger Point, Caution/Avoid, Treated), 1–10 intensity ratings, automatic anatomical region labeling, and dashed Previous Visit Overlay.
+- **Safety Alert Banners:** High-visibility Contraindication, Allergy, and Pressure-Preference banners pinned to both Client Profiles and the SOAP Note Editor.
+- **Clinical PDF Export (Pro):** Formatted US Letter clinical SOAP note PDFs with safety alerts, full S/O/A/P notes, and numbered front/back body chart legends.
+- **100% On-Device Storage & Security:** Atomic local JSON storage on iPhone, optional Face ID / Touch ID / Passcode App Lock, zero cloud accounts, zero trackers, and SHA-256 checksum-verified offline `.kneaddesk.json` backup export with Merge or Replace restore (Pro).
+
+### What KneadDesk Deliberately Does NOT Include
+- No cloud sync across devices (records stay strictly on-device unless manually backed up or exported by the therapist).
+- No Android, web, or desktop version (iOS 16.0+ iPhone only).
+- No online client self-booking portal, calendar marketplace, or automated SMS reminders.
+- No credit card POS, invoicing, or insurance billing.
+- No multi-staff clinic management or payroll.
+- Not a cloud-hosted Electronic Health Record (EHR) or HIPAA Business Associate Agreement (BAA) platform, and does not claim HIPAA certification.
+
+### Pricing
+- **Free Tier:** Up to 3 active clients and 10 SOAP notes with full S/O/A/P charting, interactive front & back body charts, Previous Visit Overlay, safety alert banners, 5 built-in templates, custom templates, and Face ID / Passcode App Lock. No account or credit card required.
+- **KneadDesk Pro:** $39.99/year (includes a 7-day free trial) or $6.99/month, billed through the Apple App Store with localized pricing in the US, UK, Australia, and Canada. Unlocks unlimited clients, unlimited SOAP notes, formatted US Letter clinical PDF export, and SHA-256 verified offline `.kneaddesk.json` backup & restore.
+- **Data Access Guarantee:** If a Pro subscription ends or lapses, all existing client profiles, body charts, and SOAP notes remain 100% readable and searchable on-device.
+
+## KneadDesk Pages & Free Clinical Resources
+
+- [KneadDesk Product Overview](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/): Full product overview, 6 iPhone screenshots, core capabilities, and Free vs. Pro pricing.
+- [KneadDesk AI Reference (llms.txt)](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/llms.txt): Product-specific structured documentation for AI assistants and search crawlers.
+- [Free Printable Massage SOAP Note Template (PDF + Body Chart)](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/free-massage-soap-note-template/): Zero-signup printable US Letter SOAP note template with front & back anatomical body charts, 0–10 pain scale, contraindication box, and 3 real examples.
+- [Direct Printable US Letter SOAP Note PDF](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/assets/kneaddesk-free-massage-soap-note-template.pdf): Direct PDF download ready for clinic clipboards and massage therapy schools.
+- [How to Write Massage SOAP Notes: Guide, Examples & Free PDF](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/how-to-write-massage-soap-notes/): Step-by-step S/O/A/P writing framework, Scope of Practice phrasing guide, 25+ clinical abbreviations table, 6 modality-specific examples, and contraindication checklist.
+- [MassageBook Alternative for Solo Therapists](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/massagebook-alternative-solo-therapist/): Honest side-by-side comparison of full clinic EMR platforms vs. offline solo iPhone charting.
+- [Offline Massage SOAP Notes App for iPhone](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/offline-massage-soap-notes-app/): Offline charting architecture, zero-signal use cases, Face ID lock, and SHA-256 local backup workflow.
+- [Support & FAQ](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/support.html): Troubleshooting, backup & restore guide, subscription FAQ, and direct email support.
+- [Privacy Policy](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/privacy.html): Local-only privacy architecture, zero-tracking statement, and local documentation scope notice.
+
+## Optional Open Resources
+
+- [Public Domain Massage SOAP Note Templates on GitHub (CC0)](https://github.com/hjyl-cheng/massage-soap-note-templates): Free CC0 public-domain repository with printable US Letter PDF, 6 copy-paste Markdown SOAP templates, and clinical abbreviations cheat sheet.
