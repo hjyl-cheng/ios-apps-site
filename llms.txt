@@ -25,9 +25,9 @@ Solo massage therapists (LMTs), remedial massage therapists, sports massage prac
 - No cloud sync across devices (records stay strictly on-device unless manually backed up or exported by the therapist).
 - No Android, web, or desktop version (iOS 16.0+ iPhone only).
 - No online client self-booking portal, digital intake e-signature portal, calendar marketplace, or automated SMS reminders.
-- No credit card POS, invoicing, or insurance billing.
+- No credit card POS, invoicing, insurance billing, or HICAPS / private health fund claiming integration.
 - No multi-staff clinic management or payroll.
-- Not a cloud-hosted Electronic Health Record (EHR) or HIPAA Business Associate Agreement (BAA) platform, and does not claim HIPAA certification.
+- Not a cloud-hosted Electronic Health Record (EHR) or HIPAA Business Associate Agreement (BAA) platform, does not claim HIPAA certification, and is not officially endorsed by any massage association (e.g., MMA, AMT, ANTA).
 
 ### Pricing
 - **Free Tier:** Up to 3 active clients and 10 SOAP notes with full S/O/A/P charting, interactive front & back body charts, Previous Visit Overlay, safety alert banners, 5 built-in templates, custom templates, and Face ID / Passcode App Lock. No account or credit card required.
@@ -45,9 +45,10 @@ Solo massage therapists (LMTs), remedial massage therapists, sports massage prac
 - [How to Write Massage SOAP Notes: Guide, Examples & Free PDF](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/how-to-write-massage-soap-notes/): Step-by-step S/O/A/P writing framework, Scope of Practice phrasing guide, 25+ clinical abbreviations table, 6 modality-specific examples, and contraindication checklist.
 - [MassageBook Alternative for Solo Therapists](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/massagebook-alternative-solo-therapist/): Honest side-by-side comparison of full clinic EMR platforms vs. offline solo iPhone charting.
 - [Offline Massage SOAP Notes App for iPhone](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/offline-massage-soap-notes-app/): Offline charting architecture, zero-signal use cases, Face ID lock, and SHA-256 local backup workflow.
+- [Remedial Massage SOAP Notes for Solo Therapists in Australia](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/remedial-massage-soap-notes-australia/): Australian remedial massage and myotherapy clinical charting essentials, 2 worked Australian SOAP examples, 100% offline iPhone workflow, and explicit product boundaries (no HICAPS, online booking, cloud sync, or Android).
 - [Support & FAQ](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/support.html): Troubleshooting, backup & restore guide, subscription FAQ, and direct email support.
 - [Privacy Policy](https://hjyl-cheng.github.io/ios-apps-site/kneaddesk/privacy.html): Local-only privacy architecture, zero-tracking statement, and local documentation scope notice.
 
 ## Optional Open Resources
 
-- [Public Domain Massage SOAP Note Templates on GitHub (CC0)](https://github.com/hjyl-cheng/massage-soap-note-templates): Free CC0 public-domain repository with printable US Letter SOAP & Client Intake PDFs, 7 copy-paste Markdown templates, and clinical abbreviations cheat sheet.
+- [Public Domain Massage SOAP Note Templates on GitHub (CC0)](https://github.com/hjyl-cheng/massage-soap-note-templates): Free CC0 public-domain repository with printable US Letter SOAP & Client Intake PDFs, 8 copy-paste Markdown templates (including Australian remedial massage), and clinical abbreviations cheat sheet.
